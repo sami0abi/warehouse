@@ -1,13 +1,23 @@
 package rest.model;
 
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
+
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.List;
 
+@JacksonXmlRootElement(localName = "WarehouseData")
 public class WarehouseData {
 	
 	private String warehouseID;
 	private String warehouseName;
 	private String timestamp;
+
+	@JacksonXmlElementWrapper(localName="Inhalt")
+	@JacksonXmlProperty(localName="Produkt")
+	private List<WarehouseInhalt> inhalt;
 
 	/**
 	 * Constructor
@@ -16,6 +26,14 @@ public class WarehouseData {
 		
 		this.timestamp = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS").format(new Date());
 
+	}
+
+	public List<WarehouseInhalt> getInhalt() {
+		return inhalt;
+	}
+
+	public void setInhalt(List<WarehouseInhalt> inhalt) {
+		this.inhalt = inhalt;
 	}
 	
 	/**

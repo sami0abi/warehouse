@@ -15,6 +15,11 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-data-rest'
 	implementation 'org.springframework.boot:spring-boot-starter-web'
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	// JSON (Standard)
+	implementation 'com.fasterxml.jackson.core:jackson-databind'
+
+	// XML Support
+	implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-xml'
 }
 
 test {
